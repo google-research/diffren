@@ -165,7 +165,7 @@ class SplatTest(chex.TestCase, parameterized.TestCase):
     # Check that gradient descent reduces the loss by at least 50%.
     opt_image = render_splat(var_verts, do_splat=True)
     opt_loss = jnp.mean((opt_image - target_image)**2)
-    self.assertLess(np.array(opt_loss), np.array(splat_loss_initial) * 0.5)
+    self.assertLess(np.array(opt_loss), np.array(splat_loss_initial) * 0.5)  # pyrefly: ignore[no-matching-overload]
 
   def test_spiky_geometry_derivative(self):
     """Renders the derivative of single vertex spike extending from a sphere.
